@@ -47,7 +47,7 @@ No wallet connection is required for the human Explorer. The paid API endpoint a
 
 | Network      | Chain ID | Identity Registry                            | Reputation Registry                          | Validation Registry                          |
 |--------------|----------|----------------------------------------------|----------------------------------------------|----------------------------------------------|
-| Arc Mainnet  | 5042     | `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432` | `0x8004BAa17C55a88189AE136b182e5fdA19dE9b63` | Not deployed                                 |
+| Arc Mainnet  | 5042     | `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432` | `0x8004BAa17C55a88189AE136b182e5fdA19dE9b63` | `0x8004Cc8439f36fd5F9F049D9fF86523Df6dAAB58` |
 | Arc Testnet  | 5042002  | `0x8004A818BFB912233c491871b3d84c89A494BD9e` | `0x8004B663056A597Dffe9eCcC1965A193B7388713` | `0x8004Cb1BF31DAf7788923b405b754f57acEB4272` |
 
 ---

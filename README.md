@@ -69,7 +69,7 @@ This is a limitation of the Poncho integration. The underlying API supports x402
 - CAIP-2: `eip155:5042`
 - Identity Registry: `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432`
 - Reputation Registry: `0x8004BAa17C55a88189AE136b182e5fdA19dE9b63`
-- Validation Registry: Not deployed
+- Validation Registry: `0x8004Cc8439f36fd5F9F049D9fF86523Df6dAAB58` (registry deployed at block `13344078`)
 
 ### Arc Testnet
 

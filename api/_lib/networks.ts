@@ -24,7 +24,7 @@ export const NETWORK_CONFIGS: Record<'mainnet' | 'testnet', NetworkConfig> = {
     explorerBase:       'https://explorer.arc.io',
     identityRegistry:   '0x8004A169FB4a3325136EB29fA0ceB6D2e539a432', // arc-studio-allow-onchain-literal
     reputationRegistry: '0x8004BAa17C55a88189AE136b182e5fdA19dE9b63', // arc-studio-allow-onchain-literal
-    validationRegistry: null,
+    validationRegistry: '0x8004Cc8439f36fd5F9F049D9fF86523Df6dAAB58', // arc-studio-allow-onchain-literal
   },
   testnet: {
     label:              'Arc Testnet',

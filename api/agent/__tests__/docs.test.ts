@@ -88,8 +88,8 @@ describe('documentation is routed, listed and linked', () => {
   it('keeps the Explorer header Docs link and the homepage MCP install command untouched', () => {
     const dashboard = read('src/components/AgentDashboard.tsx')
     expect(dashboard).toContain('href="/docs"')
-    expect(dashboard).toContain("const MCP_INSTALL_COMMAND = 'npx -y arcagents-mcp@1.0.1'")
-    expect(mcpDocs).toContain('const INSTALL_COMMAND = `npx -y arcagents-mcp@1.0.1`')
+    expect(dashboard).toContain("const MCP_INSTALL_COMMAND = 'npx -y arcagents-mcp'")
+    expect(mcpDocs).toContain('const INSTALL_COMMAND = `npx -y arcagents-mcp`')
   })
 
   it('documents all nine MCP clients', () => {

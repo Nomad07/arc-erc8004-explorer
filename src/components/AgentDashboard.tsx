@@ -29,7 +29,7 @@ const NETWORK_CONFIGS: NetworkConfig[] = [
     agentId:            15n,
     identityRegistry:   '0x8004A169FB4a3325136EB29fA0ceB6D2e539a432',
     reputationRegistry: '0x8004BAa17C55a88189AE136b182e5fdA19dE9b63',
-    validationRegistry: null,
+    validationRegistry: '0x8004Cc8439f36fd5F9F049D9fF86523Df6dAAB58',
   },
   {
     label:              'Arc Testnet',
@@ -1195,7 +1195,7 @@ function OverviewList({ items }: { items: string[] }) {
 
 // ─── MCP server section (overview) ────────────────────────────────────────────
 
-const MCP_INSTALL_COMMAND = 'npx -y arcagents-mcp@1.0.1'
+const MCP_INSTALL_COMMAND = 'npx -y arcagents-mcp'
 const MCP_LINKS = [
   { label: 'GitHub',              href: 'https://github.com/Nomad07/arcagents-mcp' },
   { label: 'npm',                 href: 'https://www.npmjs.com/package/arcagents-mcp' },
@@ -1238,15 +1238,21 @@ function McpInstallBlock({ accent }: { accent: ReturnType<typeof getAccent> }) {
       borderRadius: 10, overflow: 'hidden',
       background: '#0a0b0d', border: `1px solid ${T.borderMid}`,
     }}>
-      {/* Title bar */}
+      {/* Title bar: window dots (left), centred title, Copy button (right) */}
       <div style={{
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
+        display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: 10,
         padding: '6px 8px 6px 14px', background: '#101215', borderBottom: `1px solid ${T.border}`,
       }}>
-        <span aria-hidden style={{ display: 'inline-flex', gap: 6 }}>
-          {[0, 1, 2].map(i => (
-            <span key={i} style={{ width: 8, height: 8, borderRadius: '50%', background: 'rgba(255,255,255,0.14)' }} />
+        <span aria-hidden style={{ display: 'inline-flex', gap: 6, justifySelf: 'start' }}>
+          {['#ff5f57', '#febc2e', '#28c840'].map(c => (
+            <span key={c} style={{ width: 9, height: 9, borderRadius: '50%', background: c }} />
           ))}
+        </span>
+        <span style={{
+          fontFamily: T.mono, fontSize: 10, fontWeight: 600, letterSpacing: '0.12em',
+          textTransform: 'uppercase', color: T.ink3, textAlign: 'center', whiteSpace: 'nowrap',
+        }}>
+          Installation
         </span>
         <button
           type="button"
@@ -1254,7 +1260,7 @@ function McpInstallBlock({ accent }: { accent: ReturnType<typeof getAccent> }) {
           className="aex-mcp-copy"
           aria-label={copied ? 'Install command copied' : 'Copy install command'}
           style={{
-            display: 'inline-flex', alignItems: 'center', gap: 6,
+            display: 'inline-flex', alignItems: 'center', gap: 6, justifySelf: 'end',
             minHeight: 36, padding: '0 12px', borderRadius: 7, cursor: 'pointer',
             fontSize: 11, fontWeight: 700, letterSpacing: '0.04em', fontFamily: T.body,
             background: copied ? T.greenDim : T.bgInner,
@@ -1274,11 +1280,10 @@ function McpInstallBlock({ accent }: { accent: ReturnType<typeof getAccent> }) {
         fontFamily: T.mono, fontSize: 13, lineHeight: 1.5, whiteSpace: 'pre',
       }}>
         <code>
-          <span aria-hidden style={{ color: T.ink4, userSelect: 'none' }}>$ </span>
+          <span aria-hidden style={{ color: T.green, userSelect: 'none' }}>$ </span>
           <span style={{ color: T.green }}>npx</span>{' '}
-          <span style={{ color: accent.color }}>-y</span>{' '}
+          <span style={{ color: '#e9b05a' }}>-y</span>{' '}
           <span style={{ color: T.ink }}>arcagents-mcp</span>
-          <span style={{ color: T.ink3 }}>@1.0.1</span>
         </code>
       </pre>
     </div>
@@ -1789,7 +1794,7 @@ export function AgentDashboard() {
                     label="Validations"
                     value={
                       cfg.validationRegistry === null
-                        ? <span style={{ fontSize: 10, color: T.ink3, letterSpacing: 0, lineHeight: 1.35 }}>ℹ Validation registry is not deployed on Arc Mainnet</span>
+                        ? <span style={{ fontSize: 10, color: T.ink3, letterSpacing: 0, lineHeight: 1.35 }}>ℹ Validation registry is not deployed on this network</span>
                         : validationCount !== undefined
                           ? validationCount
                           : <Skeleton w="28px" h={18} />
@@ -1891,7 +1896,7 @@ export function AgentDashboard() {
             <Card key={`val-none-${cfg.chainId}`}>
               <CardSection>
                 <SectionLabel>Validation</SectionLabel>
-                <Well>ℹ Validation registry is not deployed on Arc Mainnet.</Well>
+                <Well>ℹ Validation registry is not deployed on this network.</Well>
               </CardSection>
             </Card>
           )}

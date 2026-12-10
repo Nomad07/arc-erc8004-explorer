@@ -82,7 +82,7 @@ const EXAMPLE_15 = `{
     "registries": {
       "identity": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
       "reputation": "0x8004BAa17C55a88189AE136b182e5fdA19dE9b63",
-      "validation": null
+      "validation": "0x8004Cc8439f36fd5F9F049D9fF86523Df6dAAB58"
     }
   },
   "metadata": {
@@ -104,9 +104,9 @@ const EXAMPLE_15 = `{
     "feedback": []
   },
   "validation": {
-    "available": false,
-    "reason": "Validation registry not deployed on this network",
-    "requestCount": null,
+    "available": true,
+    "reason": null,
+    "requestCount": 0,
     "requests": []
   },
   "links": {
@@ -242,7 +242,7 @@ export function ApiDocs() {
             ['identity.owner', 'string', 'Address that owns the agent in the Identity Registry.'],
             ['identity.agentWallet', 'string', "The agent's wallet address."],
             ['identity.metadataUri', 'string', 'Metadata URI of the agent (usually an ipfs:// URI).'],
-            ['identity.registries', 'object', <><C>identity</C>, <C>reputation</C> and <C>validation</C> registry addresses. <C>validation</C> is <C>null</C> on Arc Mainnet.</>],
+            ['identity.registries', 'object', <><C>identity</C>, <C>reputation</C> and <C>validation</C> registry addresses. <C>validation</C> is <C>null</C> on a network without a Validation Registry.</>],
             ['metadata', 'object | null', <>Parsed metadata document: <C>name</C>, <C>description</C>, <C>services</C>, <C>active</C>, <C>x402Support</C> and any other keys the document contains. <C>null</C> if it could not be fetched.</>],
             ['metadataError', 'string | null', <>Why <C>metadata</C> is <C>null</C>, for example <C>ipfs_unavailable</C>; otherwise <C>null</C>.</>],
             ['reputation.clientCount', 'number', 'Number of distinct clients that gave feedback.'],
@@ -250,7 +250,7 @@ export function ApiDocs() {
             ['reputation.aggregateScore', 'string | null', <>Aggregate score as a decimal string; <C>null</C> when there is no feedback.</>],
             ['reputation.clients', 'string[]', 'Addresses of the clients.'],
             ['reputation.feedback', 'object[]', <>Feedback entries: <C>client</C>, <C>feedbackIndex</C>, <C>value</C> (decimal string), <C>tag1</C>, <C>tag2</C> and <C>isRevoked</C>. Revoked entries are not listed.</>],
-            ['validation.available', 'boolean', <><C>false</C> when the network has no Validation Registry (always the case on Arc Mainnet today).</>],
+            ['validation.available', 'boolean', <><C>false</C> when the network has no Validation Registry. Arc Mainnet has one, so this is <C>true</C> for it.</>],
             ['validation.reason', 'string | null', <>Explanation when validation is unavailable, for example <C>Validation registry not deployed on this network</C>.</>],
             ['validation.requestCount', 'number | null', <>Number of validation requests; <C>null</C> when unavailable.</>],
             ['validation.requests', 'object[]', <>Validation requests: <C>requestHash</C>, <C>validatorAddress</C>, <C>response</C>, <C>responseHash</C>, <C>hasResponse</C>, <C>tag</C>, <C>lastUpdate</C>, <C>lastUpdateIso</C>.</>],
@@ -262,9 +262,11 @@ export function ApiDocs() {
       </Section>
 
       <Section id="example" title="Example response">
-        <Note title="Real response">
-          This is the actual API response for agent 15, retrieved on 2026-11-07. Onchain data can change, so it is an example and not
-          live data. Agent 15 has no feedback, and Arc Mainnet has no Validation Registry, so those sections are empty.
+        <Note title="Example response">
+          This example for agent 15 is based on an API response retrieved on 2026-11-07, and <C>fetchedAt</C> has not been refreshed.
+          The <C>validation</C> section was checked separately on 2026-12-10: the Arc Mainnet Validation Registry had no requests for
+          agent 15 at that time. Onchain data can change, so it is an example and not live data. Agent 15 has no feedback or validation
+          requests, so those sections are empty.
         </Note>
         <CodeBlock lang="json" title="Agent 15" code={EXAMPLE_15} maxHeight={460} />
       </Section>
@@ -297,7 +299,6 @@ export function ApiDocs() {
           <li>One agent per request. There is no search, listing or bulk endpoint.</li>
           <li>Data comes from Arc Mainnet only. Arc Testnet is available in the free <A href="/">Explorer</A>, not through this API.</li>
           <li>Base Mainnet is a payment network only: no data is read from Base.</li>
-          <li>Arc Mainnet has no Validation Registry, so <C>validation.available</C> is <C>false</C>.</li>
           <li>Metadata is fetched from the agent's metadata URI over IPFS gateways. If it cannot be fetched, the request still succeeds with <C>metadata: null</C> and a <C>metadataError</C>.</li>
           <li>If the Reputation Registry cannot be read, the response still succeeds with empty reputation data.</li>
           <li>Responses are not cached (<C>Cache-Control: no-store</C>). <C>fetchedAt</C> shows when the data was read.</li>

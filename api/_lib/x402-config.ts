@@ -183,7 +183,9 @@ export const AGENT_RESPONSE_SCHEMA = {
   },
 } as const
 
-// A real response from this endpoint for agent #15 on Arc Mainnet (read-only registry data).
+// Example response for agent #15 on Arc Mainnet (read-only registry data). Identity, metadata and reputation come from a
+// response retrieved on 2026-11-07; the validation block reflects the Arc Mainnet Validation Registry, which returned
+// no requests for agent #15 when read on 2026-12-10.
 export const DISCOVERY_OUTPUT_EXAMPLE = {
   agentId: 15,
   network: 'mainnet',
@@ -195,7 +197,7 @@ export const DISCOVERY_OUTPUT_EXAMPLE = {
     registries: {
       identity: '0x8004A169FB4a3325136EB29fA0ceB6D2e539a432',
       reputation: '0x8004BAa17C55a88189AE136b182e5fdA19dE9b63',
-      validation: null,
+      validation: '0x8004Cc8439f36fd5F9F049D9fF86523Df6dAAB58', // arc-studio-allow-onchain-literal
     },
   },
   metadata: {
@@ -208,9 +210,9 @@ export const DISCOVERY_OUTPUT_EXAMPLE = {
   metadataError: null,
   reputation: { clientCount: 0, feedbackCount: 0, aggregateScore: null, clients: [], feedback: [] },
   validation: {
-    available: false,
-    reason: 'Validation registry not deployed on this network',
-    requestCount: null,
+    available: true,
+    reason: null,
+    requestCount: 0,
     requests: [],
   },
   links: {

@@ -35,14 +35,14 @@ export const MCP_SECTIONS: DocSectionRef[] = [
   { id: 'limitations', label: 'Limitations' },
 ]
 
-const INSTALL_COMMAND = `npx -y arcagents-mcp@1.0.1`
-const GLOBAL_INSTALL = `npm install -g arcagents-mcp@1.0.1`
+const INSTALL_COMMAND = `npx -y arcagents-mcp`
+const GLOBAL_INSTALL = `npm install -g arcagents-mcp`
 
 const CLAUDE_DESKTOP = `{
   "mcpServers": {
     "arcagents": {
       "command": "npx",
-      "args": ["-y", "arcagents-mcp@1.0.1"],
+      "args": ["-y", "arcagents-mcp"],
       "env": {
         "EVM_PRIVATE_KEY": "YOUR_EVM_PRIVATE_KEY",
         "ARCAGENTS_PAYMENT_NETWORK": "arc"
@@ -60,7 +60,7 @@ const VSCODE = `{
     "arcagents": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "arcagents-mcp@1.0.1"],
+      "args": ["-y", "arcagents-mcp"],
       "env": {
         "EVM_PRIVATE_KEY": "\${EVM_PRIVATE_KEY}",
         "ARCAGENTS_PAYMENT_NETWORK": "arc"
@@ -73,13 +73,13 @@ const VSCODE = `{
 const CLAUDE_CODE_CLI = `claude mcp add --transport stdio --scope user \\
   --env EVM_PRIVATE_KEY=YOUR_EVM_PRIVATE_KEY \\
   --env ARCAGENTS_PAYMENT_NETWORK=arc \\
-  arcagents -- npx -y arcagents-mcp@1.0.1`
+  arcagents -- npx -y arcagents-mcp`
 
 const CLAUDE_CODE_PROJECT = `{
   "mcpServers": {
     "arcagents": {
       "command": "npx",
-      "args": ["-y", "arcagents-mcp@1.0.1"],
+      "args": ["-y", "arcagents-mcp"],
       "env": {
         "EVM_PRIVATE_KEY": "\${EVM_PRIVATE_KEY}",
         "ARCAGENTS_PAYMENT_NETWORK": "arc"
@@ -92,7 +92,7 @@ const CLINE = `{
   "mcpServers": {
     "arcagents": {
       "command": "npx",
-      "args": ["-y", "arcagents-mcp@1.0.1"],
+      "args": ["-y", "arcagents-mcp"],
       "env": {
         "EVM_PRIVATE_KEY": "YOUR_EVM_PRIVATE_KEY",
         "ARCAGENTS_PAYMENT_NETWORK": "arc"
@@ -107,7 +107,7 @@ const GEMINI = `{
   "mcpServers": {
     "arcagents": {
       "command": "npx",
-      "args": ["-y", "arcagents-mcp@1.0.1"],
+      "args": ["-y", "arcagents-mcp"],
       "env": {
         "EVM_PRIVATE_KEY": "$EVM_PRIVATE_KEY",
         "ARCAGENTS_PAYMENT_NETWORK": "arc"
@@ -116,11 +116,11 @@ const GEMINI = `{
   }
 }`
 
-const GEMINI_CLI = `gemini mcp add -s user -e EVM_PRIVATE_KEY=YOUR_EVM_PRIVATE_KEY -e ARCAGENTS_PAYMENT_NETWORK=arc arcagents npx -- -y arcagents-mcp@1.0.1`
+const GEMINI_CLI = `gemini mcp add -s user -e EVM_PRIVATE_KEY=YOUR_EVM_PRIVATE_KEY -e ARCAGENTS_PAYMENT_NETWORK=arc arcagents npx -- -y arcagents-mcp`
 
 const CODEX = `[mcp_servers.arcagents]
 command = "npx"
-args = ["-y", "arcagents-mcp@1.0.1"]
+args = ["-y", "arcagents-mcp"]
 startup_timeout_sec = 60
 # Forward the key from your shell environment instead of writing it in this file:
 env_vars = ["EVM_PRIVATE_KEY"]
@@ -131,13 +131,13 @@ ARCAGENTS_PAYMENT_NETWORK = "arc"`
 const CODEX_CLI = `codex mcp add arcagents \\
   --env EVM_PRIVATE_KEY=YOUR_EVM_PRIVATE_KEY \\
   --env ARCAGENTS_PAYMENT_NETWORK=arc \\
-  -- npx -y arcagents-mcp@1.0.1`
+  -- npx -y arcagents-mcp`
 
 const ZED = `{
   "context_servers": {
     "arcagents": {
       "command": "npx",
-      "args": ["-y", "arcagents-mcp@1.0.1"],
+      "args": ["-y", "arcagents-mcp"],
       "env": {
         "EVM_PRIVATE_KEY": "YOUR_EVM_PRIVATE_KEY",
         "ARCAGENTS_PAYMENT_NETWORK": "arc"
@@ -149,18 +149,18 @@ const ZED = `{
 const INSPECTOR = `npx @modelcontextprotocol/inspector \\
   -e EVM_PRIVATE_KEY=YOUR_EVM_PRIVATE_KEY \\
   -e ARCAGENTS_PAYMENT_NETWORK=arc \\
-  npx -y arcagents-mcp@1.0.1`
+  npx -y arcagents-mcp`
 
 const INSPECTOR_LIST = `npx @modelcontextprotocol/inspector --cli \\
   -e EVM_PRIVATE_KEY=YOUR_EVM_PRIVATE_KEY \\
-  npx -y arcagents-mcp@1.0.1 --method tools/list`
+  npx -y arcagents-mcp --method tools/list`
 
 const WINDOWS = `"command": "cmd",
-"args": ["/c", "npx", "-y", "arcagents-mcp@1.0.1"]`
+"args": ["/c", "npx", "-y", "arcagents-mcp"]`
 
 const SETUP_NOTE = (
   <Note title="Use a dedicated wallet">
-    Every client runs the same command: <C>npx -y arcagents-mcp@1.0.1</C>. Replace <C>YOUR_EVM_PRIVATE_KEY</C> with the key of a
+    Every client runs the same command: <C>npx -y arcagents-mcp</C>. Replace <C>YOUR_EVM_PRIVATE_KEY</C> with the key of a
     new wallet created only for this server and funded with a few cents of USDC. Never use your main wallet.
   </Note>
 )
@@ -192,7 +192,7 @@ const EXAMPLE_15 = `{
     "registries": {
       "identity": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
       "reputation": "0x8004BAa17C55a88189AE136b182e5fdA19dE9b63",
-      "validation": null
+      "validation": "0x8004Cc8439f36fd5F9F049D9fF86523Df6dAAB58"
     }
   },
   "metadata": {
@@ -214,9 +214,9 @@ const EXAMPLE_15 = `{
     "feedback": []
   },
   "validation": {
-    "available": false,
-    "reason": "Validation registry not deployed on this network",
-    "requestCount": null,
+    "available": true,
+    "reason": null,
+    "requestCount": 0,
     "requests": []
   },
   "links": {
@@ -381,7 +381,7 @@ export function McpDocs() {
 
         <P>
           Any other application, assistant or agent that supports standard MCP stdio connections works the same way: launch{' '}
-          <C>npx</C> with the arguments <C>-y arcagents-mcp@1.0.1</C> and pass <C>EVM_PRIVATE_KEY</C> in the process environment.
+          <C>npx</C> with the arguments <C>-y arcagents-mcp</C> and pass <C>EVM_PRIVATE_KEY</C> in the process environment.
           Clients that only accept remote HTTP MCP URLs cannot use it.
         </P>
       </Section>
@@ -424,8 +424,9 @@ export function McpDocs() {
         <P>The assistant calls the tool with:</P>
         <CodeBlock lang="json" title="Tool call" code={EXAMPLE_CALL} />
         <P>
-          The first block of the result is the API response. Below is the real API response for agent 15 (retrieved 2026-11-07). Onchain
-          data can change, so treat it as an example and not live data. Agent 15 has no feedback, and Arc Mainnet has no Validation Registry.
+          The first block of the result is the API response. Below is an example for agent 15, based on a response retrieved 2026-11-07, and
+          its fetchedAt has not been refreshed. The validation section was checked separately on 2026-12-10: the Arc Mainnet Validation
+          Registry had no requests for agent 15 at that time. Onchain data can change, so treat it as an example and not live data. Agent 15 has no feedback or validation requests.
         </P>
         <CodeBlock lang="json" title="Result, block 1" code={EXAMPLE_15} maxHeight={420} />
         <P>The second block reports the payment:</P>
